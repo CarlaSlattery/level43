@@ -13,16 +13,16 @@ export default function DeadliftPractice() {
   const remainingReps = Math.max(0, 8 - finalSetReps);
 
   return (
-    <section aria-labelledby="deadlift-heading">
+    <main>
       <header>
         LEVEL 43 <span>demo</span>
       </header>
-      <h2 id="deadlift-heading">Deadlift</h2>
+      <h1>Deadlift</h1>
       <p>55kg - Three controlled working sets</p>
-      <section>
+      <section aria-label="repetitions">
         {sets.map((set, index) => (
-          <div key={index}>
-            Set {index + 1}
+          <div className="repetition-set" key={index}>
+            <span>Set {index + 1}</span>
             <strong>{set.reps} reps</strong>
           </div>
         ))}
@@ -30,23 +30,19 @@ export default function DeadliftPractice() {
       <label htmlFor={lastSetRepsId}>Adjust the final set</label>
       <input
         id={lastSetRepsId}
-        type="number"
+        type="range"
         min="0"
-        step="1"
+        max="12"
         value={lastReps}
         onChange={(event) =>
           setLastReps(
-            event.currentTarget.value === ""
-              ? ""
-              : event.currentTarget.valueAsNumber,
-          )
-        }
+            event.currentTarget.valueAsNumber)}
       />
       <output>
         {earnDeadliftMedal(sets, 55)
           ? "Bronze and Silver earned"
-          : `${remainingReps} more ${remainingReps === 1 ? "rep" : "reps"} for Bronze and Silver`}
+          : `${remainingReps} more ${lastReps === 7 ? "rep" : "reps"} for Bronze and Silver`}
       </output>
-    </section>
+    </main>
   );
 }

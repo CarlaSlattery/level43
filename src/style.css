@@ -75,6 +75,11 @@ section div:last-child {
   background: #292345;
 }
 
+.repetition-set span,
+.repetition-set strong {
+  display: block;
+}
+
 input {
   width: 100%;
   margin: 0;

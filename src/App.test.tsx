@@ -7,7 +7,7 @@ describe("App", () => {
     render(<App />);
 
     expect(
-      screen.getByRole("heading", { level: 2, name: "Deadlift" }),
+      screen.getByRole("heading", { level: 1, name: "Deadlift" }),
     ).toBeInTheDocument();
   });
 
@@ -16,7 +16,7 @@ describe("App", () => {
     const view = within(container);
 
     fireEvent.change(
-      view.getByRole("spinbutton", { name: "Adjust the final set" }),
+      view.getByRole("slider", { name: "Adjust the final set" }),
       { target: { value: "8" } },
     );
 
