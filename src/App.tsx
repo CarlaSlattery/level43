@@ -1,8 +1,5 @@
-export function App() {
-  return (
-    <main>
-      <h1>level43</h1>
-      <p>Your training journal starts here.</p>
-    </main>
-  );
+import DeadliftPractice from "./components/DeadliftPractice";
+
+export default function App() {
+  return <DeadliftPractice />;
 }

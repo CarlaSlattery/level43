@@ -1,4 +1,4 @@
-:root {
+/* :root {
   font-family: system-ui, sans-serif;
   color: #1f2937;
   background: #ffffff;
@@ -7,16 +7,83 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
+} */
 
 body {
   min-width: 320px;
-  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
   margin: 0;
+  place-items: center;
+  background: radial-gradient(ellipse at top, #29204e, #0b1020 65%);
+  color: #f1f5f9;
+  font: 1rem/1.5 system-ui;
 }
 
 main {
-  max-width: 48rem;
-  margin-inline: auto;
-  padding: 3rem 1.5rem;
+  width: min(84vw, 30rem);
+  padding: 2rem 0;
+}
+
+header, section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem
+}
+
+header {
+    color: #fbbf24;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+span, footer, p {
+  color: #bbc6df;
+  letter-spacing: normal;
+  font-weight: 400;
+}
+
+span footer {
+  font-size: 0.875rem;
+}
+
+h1 {
+  font-size: 3rem;
+  margin: 2rem 0 0;
+}
+
+p {
+  margin: 0;
+}
+
+section {
+  margin: 2rem 0;
+}
+
+section div {
+  flex: 1;
+  text-align: center;
+  background: #151d33;
+  border: 1px solid #344264;
+  border-radius: 1rem;
+  padding: 1rem 0;
+  color: #bbc6df;
+}
+
+section div:last-child {
+  border-color: #a78bfa;
+  background: #292345;
+}
+
+input {
+  width: 100%;
+  margin: 0;
+  height: 44px;
+  accent-color: #a78bfa;
+  cursor: pointer;
+}
+output {
+  display: block;
+  color: #5eead4;
+  font-weight: 700;
 }
